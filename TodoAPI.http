@@ -1,0 +1,49 @@
+
+@baseUrl = http://127.0.0.1:8000
+@todoId = 1
+
+### 1. Create a Todo
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "Learn Python",
+  "description": "Learn Python and FastAPI",
+  "completed": false
+}
+
+###
+
+### 2. Get All Todos
+GET {{baseUrl}}/todos
+Accept: application/json
+
+###
+
+### 3. Get Todo By ID
+GET {{baseUrl}}/todos/{{todoId}}
+Accept: application/json
+
+###
+
+### 4. Update a Todo
+PUT {{baseUrl}}/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Learn Python and FastAPI",
+  "description": "Build a complete Todo API using FastAPI",
+  "completed": true
+}
+
+###
+
+### 5. Delete a Todo
+DELETE {{baseUrl}}/todos/{{todoId}}
+Accept: application/json
+
+###
+
+### 6. Verify Todo Was Deleted
+GET {{baseUrl}}/todos/{{todoId}}
+Accept: application/json
